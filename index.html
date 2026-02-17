@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Irregular Verbs 30 — Pronunciation & Spelling</title>
+  <style>
+    :root{
+      --bg:#0b1220; --card:#121c31; --muted:#93a4c7; --text:#eef3ff;
+      --accent:#4aa3ff; --good:#38d27a; --bad:#ff4d4d; --warn:#ffd166;
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family: system-ui, -apple-system, "Noto Sans JP", sans-serif;background:linear-gradient(180deg,#070c16,#0b1220);color:var(--text)}
+    header{position:sticky;top:0;background:rgba(7,12,22,.75);backdrop-filter: blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
+    .wrap{max-width:980px;margin:0 auto;padding:14px 16px}
+    h1{font-size:18px;margin:0;letter-spacing:.2px}
+    .sub{color:var(--muted);font-size:12px;margin-top:4px}
+    .grid{display:grid;gap:12px}
+    .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .card{background:rgba(18,28,49,.9);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+    .btn{appearance:none;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:var(--text);padding:10px 12px;border-radius:14px;cursor:pointer;font-weight:700}
+    .btn:hover{border-color:rgba(74,163,255,.6)}
+    .btn.primary{background:rgba(74,163,255,.18);border-color:rgba(74,163,255,.55)}
+    .btn.good{background:rgba(56,210,122,.16);border-color:rgba(56,210,122,.6)}
+    .btn.bad{background:rgba(255,77,77,.16);border-color:rgba(255,77,77,.6)}
+    .btn.ghost{background:transparent}
+    .pill{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);padding:8px 10px;border-radius:999px;color:var(--muted);font-size:12px}
+    .pill strong{color:var(--text)}
+
+    .tabs{display:flex;gap:8px;flex-wrap:wrap}
+    .tab{padding:10px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);cursor:pointer;font-weight:800}
+    .tab.active{border-color:rgba(74,163,255,.7);background:rgba(74,163,255,.18)}
+
+    .big{font-size:44px;font-weight:900;letter-spacing:.5px;line-height:1.05}
+    .ja{color:var(--muted);font-weight:700}
+    .forms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+    .formBox{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);border-radius:16px;padding:10px}
+    .label{font-size:12px;color:var(--muted);font-weight:800}
+    .value{font-size:18px;font-weight:900;margin-top:4px}
+
+    .input{width:100%;padding:12px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.12);color:var(--text);font-size:16px;outline:none}
+    .input:focus{border-color:rgba(74,163,255,.7)}
+
+    .stat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+    .stat .box{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);border-radius:16px;padding:10px}
+    .stat .k{font-size:12px;color:var(--muted);font-weight:800}
+    .stat .v{font-size:20px;font-weight:900;margin-top:6px}
+
+    .list{max-height:340px;overflow:auto;border-radius:16px;border:1px solid rgba(255,255,255,.10)}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:10px 10px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left;font-size:13px}
+    th{position:sticky;top:0;background:rgba(18,28,49,.98);z-index:1}
+    .right{ text-align:right }
+
+    .feedback{margin-top:10px;font-weight:900}
+    .feedback.good{color:var(--good)}
+    .feedback.bad{color:var(--bad)}
+    .hint{color:var(--warn);font-weight:900}
+
+    footer{padding:18px 16px;color:var(--muted);font-size:12px;text-align:center}
+
+    @media (max-width:700px){
+      .forms{grid-template-columns:1fr}
+      .stat{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .big{font-size:38px}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Irregular Verbs 30 — Pronunciation & Spelling</h1>
+    <div class="sub">発音（音声）＋スペル暗記：フラッシュ／スペルテスト／一覧。データは端末内（localStorage）のみ。</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="card grid">
+    <div class="row">
+      <div class="tabs" id="tabs"></div>
+      <span class="pill" title="保存はこの端末だけ">💾 <strong id="progressLabel">進捗</strong>：<span id="progressText">-</span></span>
+      <span class="pill">⏱ <strong>今日</strong>：<span id="todayText">-</span></span>
+    </div>
+
+    <div id="view"></div>
+  </div>
+
+  <div class="card" style="margin-top:12px">
+    <div class="row" style="justify-content:space-between;align-items:flex-end">
+      <div>
+        <div style="font-weight:900">設定</div>
+        <div class="sub">発音は端末の音声合成（English）を使用。学校端末では音量に注意。</div>
+      </div>
+      <div class="row">
+        <button class="btn" id="resetBtn">進捗リセット</button>
+        <button class="btn ghost" id="exportBtn">進捗JSON書き出し</button>
+        <button class="btn ghost" id="importBtn">進捗JSON読み込み</button>
+        <input type="file" id="importFile" accept="application/json" style="display:none" />
+      </div>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <label class="pill"><input type="checkbox" id="shuffleChk" /> シャッフル</label>
+      <label class="pill"><input type="checkbox" id="autoSpeakChk" checked /> 自動で発音</label>
+      <label class="pill"><input type="checkbox" id="showMeaningChk" checked /> 日本語の意味を表示</label>
+      <label class="pill"><input type="checkbox" id="showFormsChk" checked /> 3形を表示</label>
+    </div>
+  </div>
+</main>
+
+<footer>
+  ※ブラウザの仕様により、最初の発音はボタン操作が必要な場合があります。
+</footer>
+
+<script>
+(() => {
+  // ---------- Data ----------
+  const VERBS = [
+    {no:1, ja:"～である", base:"be", past:"was / were", pp:"been"},
+    {no:2, ja:"する", base:"do", past:"did", pp:"done"},
+    {no:3, ja:"得る", base:"get", past:"got", pp:"got / gotten"},
+    {no:4, ja:"行く", base:"go", past:"went", pp:"gone"},
+    {no:5, ja:"来る", base:"come", past:"came", pp:"come"},
+    {no:6, ja:"持っている", base:"have", past:"had", pp:"had"},
+    {no:7, ja:"作る", base:"make", past:"made", pp:"made"},
+    {no:8, ja:"言う", base:"say", past:"said", pp:"said"},
+    {no:9, ja:"見る", base:"see", past:"saw", pp:"seen"},
+    {no:10, ja:"取る", base:"take", past:"took", pp:"taken"},
+    {no:11, ja:"壊す", base:"break", past:"broke", pp:"broken"},
+    {no:12, ja:"建てる", base:"build", past:"built", pp:"built"},
+    {no:13, ja:"食べる", base:"eat", past:"ate", pp:"eaten"},
+    {no:14, ja:"見つける", base:"find", past:"found", pp:"found"},
+    {no:15, ja:"与える", base:"give", past:"gave", pp:"given"},
+    {no:16, ja:"保つ", base:"keep", past:"kept", pp:"kept"},
+    {no:17, ja:"出発する/残す", base:"leave", past:"left", pp:"left"},
+    {no:18, ja:"負ける/失う", base:"lose", past:"lost", pp:"lost"},
+    {no:19, ja:"置く", base:"put", past:"put", pp:"put"},
+    {no:20, ja:"書く", base:"write", past:"wrote", pp:"written"},
+    {no:21, ja:"買う", base:"buy", past:"bought", pp:"bought"},
+    {no:22, ja:"聞く", base:"hear", past:"heard", pp:"heard"},
+    {no:23, ja:"知っている", base:"know", past:"knew", pp:"known"},
+    {no:24, ja:"会う", base:"meet", past:"met", pp:"met"},
+    {no:25, ja:"払う", base:"pay", past:"paid", pp:"paid"},
+    {no:26, ja:"読む", base:"read", past:"read", pp:"read"},
+    {no:27, ja:"売る", base:"sell", past:"sold", pp:"sold"},
+    {no:28, ja:"送る", base:"send", past:"sent", pp:"sent"},
+    {no:29, ja:"話す", base:"speak", past:"spoke", pp:"spoken"},
+    {no:30, ja:"伝える/教える", base:"tell", past:"told", pp:"told"},
+  ];
+
+  // ---------- State & Storage ----------
+  const LS_KEY = "irregular_verbs_30_v1";
+  const todayKey = () => new Date().toISOString().slice(0,10);
+
+  const defaultProgress = () => ({
+    createdAt: Date.now(),
+    lastDate: todayKey(),
+    daily: {[todayKey()]: {seen:0, correct:0}},
+    items: Object.fromEntries(VERBS.map(v => [v.no, {seen:0, correct:0, wrong:0}]))
+  });
+
+  const loadProgress = () => {
+    try{
+      const raw = localStorage.getItem(LS_KEY);
+      if(!raw) return defaultProgress();
+      const obj = JSON.parse(raw);
+      // basic migration
+      if(!obj.items) return defaultProgress();
+      // ensure all items exist
+      for(const v of VERBS){
+        if(!obj.items[v.no]) obj.items[v.no] = {seen:0, correct:0, wrong:0};
+      }
+      if(!obj.daily) obj.daily = {};
+      if(!obj.daily[todayKey()]) obj.daily[todayKey()] = {seen:0, correct:0};
+      obj.lastDate = todayKey();
+      return obj;
+    }catch(e){
+      return defaultProgress();
+    }
+  };
+
+  const saveProgress = () => localStorage.setItem(LS_KEY, JSON.stringify(state.progress));
+
+  const state = {
+    tab: "flash",
+    deck: [...VERBS],
+    idx: 0,
+    reveal: false,
+    progress: loadProgress(),
+    settings: {
+      shuffle: false,
+      autoSpeak: true,
+      showMeaning: true,
+      showForms: true,
+    },
+    // test mode
+    test: {
+      mode: "base", // base | past | pp
+      input: "",
+      feedback: "",
+      feedbackType: "",
+      hint: "",
+    }
+  };
+
+  // ---------- Speech ----------
+  function pickEnglishVoice() {
+    const voices = window.speechSynthesis?.getVoices?.() || [];
+    // Prefer en-US/en-GB
+    return voices.find(v => /en-US/i.test(v.lang))
+      || voices.find(v => /en-GB/i.test(v.lang))
+      || voices.find(v => /^en/i.test(v.lang))
+      || null;
+  }
+
+  function speak(text) {
+    if(!window.speechSynthesis) return;
+    try{
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      const voice = pickEnglishVoice();
+      if(voice) u.voice = voice;
+      u.lang = voice?.lang || "en-US";
+      u.rate = 0.95;
+      u.pitch = 1.0;
+      window.speechSynthesis.speak(u);
+    }catch(e){/* ignore */}
+  }
+
+  // Some browsers load voices async
+  if(window.speechSynthesis){
+    window.speechSynthesis.onvoiceschanged = () => { /* refresh voice list silently */ };
+  }
+
+  // ---------- Helpers ----------
+  const $ = (id) => document.getElementById(id);
+  const clamp = (n,min,max)=>Math.max(min,Math.min(max,n));
+  const shuffle = (arr) => {
+    const a = [...arr];
+    for(let i=a.length-1;i>0;i--){
+      const j = Math.floor(Math.random()*(i+1));
+      [a[i],a[j]]=[a[j],a[i]];
+    }
+    return a;
+  };
+
+  function ensureToday(){
+    const tk = todayKey();
+    if(!state.progress.daily[tk]) state.progress.daily[tk] = {seen:0, correct:0};
+  }
+
+  function markSeen(vno){
+    ensureToday();
+    state.progress.items[vno].seen += 1;
+    state.progress.daily[todayKey()].seen += 1;
+    saveProgress();
+  }
+
+  function markResult(vno, isCorrect){
+    ensureToday();
+    if(isCorrect){
+      state.progress.items[vno].correct += 1;
+      state.progress.daily[todayKey()].correct += 1;
+    }else{
+      state.progress.items[vno].wrong += 1;
+    }
+    saveProgress();
+  }
+
+  function progressSummary(){
+    const items = Object.values(state.progress.items);
+    const seen = items.reduce((s,x)=>s+x.seen,0);
+    const correct = items.reduce((s,x)=>s+x.correct,0);
+    const wrong = items.reduce((s,x)=>s+x.wrong,0);
+    const today = state.progress.daily[todayKey()] || {seen:0, correct:0};
+    const acc = (correct+wrong) ? Math.round((correct/(correct+wrong))*100) : 0;
+    return {seen, correct, wrong, todaySeen: today.seen, todayCorrect: today.correct, acc};
+  }
+
+  // ---------- UI: Tabs ----------
+  const tabs = [
+    {key:"flash", label:"フラッシュ"},
+    {key:"spelling", label:"スペルテスト"},
+    {key:"list", label:"一覧"},
+  ];
+
+  function renderTabs(){
+    const el = $("tabs");
+    el.innerHTML = "";
+    for(const t of tabs){
+      const b = document.createElement("button");
+      b.className = "tab" + (state.tab===t.key?" active":"");
+      b.textContent = t.label;
+      b.onclick = () => { state.tab = t.key; state.reveal=false; state.test.feedback=""; state.test.hint=""; render(); };
+      el.appendChild(b);
+    }
+  }
+
+  // ---------- Views ----------
+  function renderFlash(){
+    const v = state.deck[state.idx];
+    const showMeaning = state.settings.showMeaning;
+    const showForms = state.settings.showForms;
+
+    const html = `
+      <div class="row" style="justify-content:space-between;align-items:flex-start">
+        <div>
+          <div class="pill">No. <strong>${v.no}</strong></div>
+        </div>
+        <div class="row">
+          <button class="btn" id="speakBase">🔊 base</button>
+          <button class="btn" id="speakPast">🔊 past</button>
+          <button class="btn" id="speakPP">🔊 p.p.</button>
+        </div>
+      </div>
+
+      <div style="margin-top:12px">
+        <div class="big" id="flashWord">${v.base}</div>
+        ${showMeaning ? `<div class="ja" style="margin-top:6px">${v.ja}</div>` : ``}
+      </div>
+
+      ${showForms ? `
+        <div class="forms">
+          <div class="formBox">
+            <div class="label">原形</div>
+            <div class="value">${v.base}</div>
+          </div>
+          <div class="formBox">
+            <div class="label">過去形</div>
+            <div class="value">${v.past}</div>
+          </div>
+          <div class="formBox">
+            <div class="label">過去分詞</div>
+            <div class="value">${v.pp}</div>
+          </div>
+        </div>
+      ` : ``}
+
+      <div class="row" style="margin-top:12px;justify-content:space-between">
+        <div class="row">
+          <button class="btn" id="prev">← 前へ</button>
+          <button class="btn" id="next">次へ →</button>
+        </div>
+        <div class="row">
+          <button class="btn primary" id="reveal">${state.reveal?"かくす":"答えを見る"}</button>
+          <button class="btn good" id="markGood">覚えた</button>
+          <button class="btn bad" id="markBad">まだ</button>
+        </div>
+      </div>
+
+      <div class="sub" style="margin-top:8px">
+        使い方：まず🔊で発音→「答えを見る」で3形確認→「覚えた/まだ」で記録。
+      </div>
+    `;
+
+    const container = document.createElement("div");
+    container.innerHTML = html;
+
+    container.querySelector("#prev").onclick = () => move(-1);
+    container.querySelector("#next").onclick = () => move(1);
+    container.querySelector("#reveal").onclick = () => { state.reveal = !state.reveal; render(); };
+
+    container.querySelector("#markGood").onclick = () => {
+      markSeen(v.no);
+      markResult(v.no, true);
+      move(1);
+    };
+    container.querySelector("#markBad").onclick = () => {
+      markSeen(v.no);
+      markResult(v.no, false);
+      move(1);
+    };
+
+    container.querySelector("#speakBase").onclick = () => speak(v.base);
+    container.querySelector("#speakPast").onclick = () => speak(cleanFormForSpeak(v.past));
+    container.querySelector("#speakPP").onclick = () => speak(cleanFormForSpeak(v.pp));
+
+    // auto speak on entry
+    if(state.settings.autoSpeak){
+      // speak only base automatically
+      setTimeout(() => speak(v.base), 80);
+    }
+
+    // hide forms unless reveal
+    if(!state.reveal){
+      const forms = container.querySelector(".forms");
+      if(forms) forms.style.display = "none";
+    }
+
+    return container;
+  }
+
+  function cleanFormForSpeak(text){
+    // Convert "was / were" -> "was, were" for clearer speech
+    return text.replace(/\s*\/\s*/g, ", ");
+  }
+
+  function move(delta){
+    const len = state.deck.length;
+    state.idx = (state.idx + delta + len) % len;
+    state.reveal = false;
+    render();
+  }
+
+  function renderSpelling(){
+    const v = state.deck[state.idx];
+    const mode = state.test.mode;
+
+    const promptLabel = mode === "base" ? "原形" : mode === "past" ? "過去形" : "過去分詞";
+    const answer = mode === "base" ? v.base : mode === "past" ? v.past : v.pp;
+
+    const html = `
+      <div class="row" style="justify-content:space-between;align-items:flex-start">
+        <div>
+          <div class="pill">No. <strong>${v.no}</strong></div>
+          <div class="sub" style="margin-top:6px">日本語：<strong>${v.ja}</strong></div>
+        </div>
+        <div class="row">
+          <button class="btn" id="speak">🔊 発音</button>
+        </div>
+      </div>
+
+      <div style="margin-top:12px" class="row">
+        <div class="pill">出題：<strong>${promptLabel}</strong></div>
+        <button class="btn" id="modeBase">原形</button>
+        <button class="btn" id="modePast">過去形</button>
+        <button class="btn" id="modePP">過去分詞</button>
+      </div>
+
+      <div style="margin-top:12px">
+        <div class="label">入力（スペル）</div>
+        <input class="input" id="ans" placeholder="例：went" autocomplete="off" autocapitalize="none" spellcheck="false" />
+        <div class="row" style="margin-top:10px">
+          <button class="btn primary" id="check">判定</button>
+          <button class="btn" id="show">答え</button>
+          <button class="btn" id="skip">スキップ</button>
+        </div>
+
+        <div class="feedback ${state.test.feedbackType}" id="fb">${state.test.feedback||""}</div>
+        ${state.test.hint ? `<div class="hint" id="hint">ヒント：${state.test.hint}</div>` : ``}
+      </div>
+
+      <div class="row" style="margin-top:14px;justify-content:space-between">
+        <button class="btn" id="prev">← 前へ</button>
+        <button class="btn" id="next">次へ →</button>
+      </div>
+
+      <div class="sub" style="margin-top:8px">
+        コツ：まず🔊で音→入力。判定で記録されます。read は形は同じでも発音が変わるので注意（/red/）。
+      </div>
+    `;
+
+    const container = document.createElement("div");
+    container.innerHTML = html;
+
+    // mode buttons
+    const setMode = (m) => { state.test.mode = m; state.test.feedback=""; state.test.hint=""; render(); };
+    container.querySelector("#modeBase").onclick = () => setMode("base");
+    container.querySelector("#modePast").onclick = () => setMode("past");
+    container.querySelector("#modePP").onclick = () => setMode("pp");
+
+    // speak
+    container.querySelector("#speak").onclick = () => {
+      const speakText = mode === "base" ? v.base : cleanFormForSpeak(mode === "past" ? v.past : v.pp);
+      speak(speakText);
+    };
+
+    // nav
+    container.querySelector("#prev").onclick = () => { state.test.feedback=""; state.test.hint=""; move(-1); };
+    container.querySelector("#next").onclick = () => { state.test.feedback=""; state.test.hint=""; move(1); };
+
+    const ans = container.querySelector("#ans");
+    ans.value = "";
+    ans.focus();
+
+    const normalize = (s) => s.trim().toLowerCase().replace(/\s+/g," ");
+    const acceptable = (target) => {
+      // allow variants like "was were" for "was / were" or "got gotten" etc.
+      const t = target.toLowerCase();
+      if(t.includes("/")){
+        return t.split("/").map(x=>normalize(x));
+      }
+      if(t.includes(" or ")){
+        return t.split(/\s+or\s+/i).map(x=>normalize(x));
+      }
+      return [normalize(t)];
+    };
+
+    function check(){
+      const user = normalize(ans.value);
+      const targets = acceptable(answer);
+
+      // For entries like "was / were" and "got / gotten" we accept either one
+      const ok = targets.some(t => user === normalize(t));
+
+      markSeen(v.no);
+      markResult(v.no, ok);
+
+      if(ok){
+        state.test.feedback = "⭕ Correct!";
+        state.test.feedbackType = "good";
+        state.test.hint = "";
+        // move to next quickly
+        setTimeout(()=>{ state.test.feedback=""; move(1); }, 450);
+      }else{
+        state.test.feedback = "❌ Try again";
+        state.test.feedbackType = "bad";
+        // small hint: first/last letter
+        const baseAns = targets[0];
+        state.test.hint = `${baseAns[0]} … ${baseAns[baseAns.length-1]}（文字数 ${baseAns.length}）`;
+      }
+      render();
+      // restore focus
+      setTimeout(()=>{ const a = document.querySelector("#ans"); a?.focus(); }, 50);
+    }
+
+    container.querySelector("#check").onclick = check;
+    ans.addEventListener("keydown", (e) => { if(e.key === "Enter") check(); });
+
+    container.querySelector("#show").onclick = () => {
+      state.test.feedback = `答え：${answer}`;
+      state.test.feedbackType = "";
+      state.test.hint = "";
+      render();
+      setTimeout(()=>{ const a = document.querySelector("#ans"); a?.focus(); }, 50);
+    };
+
+    container.querySelector("#skip").onclick = () => { state.test.feedback=""; state.test.hint=""; move(1); };
+
+    if(state.settings.autoSpeak){
+      setTimeout(() => speak(v.base), 80);
+    }
+
+    return container;
+  }
+
+  function renderList(){
+    const sum = progressSummary();
+    const rows = VERBS.map(v => {
+      const p = state.progress.items[v.no];
+      const acc = (p.correct + p.wrong) ? Math.round((p.correct/(p.correct+p.wrong))*100) : 0;
+      return `
+        <tr>
+          <td>${v.no}</td>
+          <td>${escapeHtml(v.ja)}</td>
+          <td><strong>${escapeHtml(v.base)}</strong></td>
+          <td>${escapeHtml(v.past)}</td>
+          <td>${escapeHtml(v.pp)}</td>
+          <td class="right">${p.seen}</td>
+          <td class="right">${acc}%</td>
+          <td class="right"><button class="btn" data-say="${escapeAttr(v.base)}">🔊</button></td>
+        </tr>
+      `;
+    }).join("");
+
+    const html = `
+      <div class="stat">
+        <div class="box"><div class="k">累計 見た回数</div><div class="v">${sum.seen}</div></div>
+        <div class="box"><div class="k">累計 正解</div><div class="v">${sum.correct}</div></div>
+        <div class="box"><div class="k">今日 見た</div><div class="v">${sum.todaySeen}</div></div>
+        <div class="box"><div class="k">正答率</div><div class="v">${sum.acc}%</div></div>
+      </div>
+
+      <div style="margin-top:12px" class="list">
+        <table>
+          <thead>
+            <tr>
+              <th>No.</th><th>意味</th><th>原形</th><th>過去形</th><th>過去分詞</th>
+              <th class="right">Seen</th><th class="right">Acc</th><th class="right">Sound</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+
+      <div class="sub" style="margin-top:10px">
+        ※ Acc（正答率）はスペルテストの正誤を反映します（フラッシュの「覚えた/まだ」も反映）。
+      </div>
+    `;
+
+    const container = document.createElement("div");
+    container.innerHTML = html;
+    container.querySelectorAll("button[data-say]").forEach(btn => {
+      btn.onclick = () => speak(btn.getAttribute("data-say"));
+    });
+    return container;
+  }
+
+  function escapeHtml(s){
+    return String(s)
+      .replace(/&/g,"&amp;")
+      .replace(/</g,"&lt;")
+      .replace(/>/g,"&gt;")
+      .replace(/\"/g,"&quot;")
+      .replace(/'/g,"&#39;");
+  }
+  function escapeAttr(s){
+    return escapeHtml(s).replace(/\s+/g," ");
+  }
+
+  // ---------- Render ----------
+  function applySettings(){
+    const s = state.settings;
+    // rebuild deck
+    state.deck = s.shuffle ? shuffle(VERBS) : [...VERBS];
+    state.idx = clamp(state.idx, 0, state.deck.length-1);
+  }
+
+  function render(){
+    renderTabs();
+    applySettings();
+
+    const sum = progressSummary();
+    $("progressText").textContent = `累計Seen ${sum.seen} / 今日 ${sum.todaySeen} / 正答率 ${sum.acc}%`;
+    $("todayText").textContent = todayKey();
+
+    const view = $("view");
+    view.innerHTML = "";
+
+    let node;
+    if(state.tab === "flash") node = renderFlash();
+    if(state.tab === "spelling") node = renderSpelling();
+    if(state.tab === "list") node = renderList();
+
+    view.appendChild(node);
+
+    // sync settings UI
+    $("shuffleChk").checked = state.settings.shuffle;
+    $("autoSpeakChk").checked = state.settings.autoSpeak;
+    $("showMeaningChk").checked = state.settings.showMeaning;
+    $("showFormsChk").checked = state.settings.showForms;
+  }
+
+  // ---------- Settings listeners ----------
+  $("shuffleChk").addEventListener("change", (e)=>{ state.settings.shuffle = e.target.checked; render(); });
+  $("autoSpeakChk").addEventListener("change", (e)=>{ state.settings.autoSpeak = e.target.checked; });
+  $("showMeaningChk").addEventListener("change", (e)=>{ state.settings.showMeaning = e.target.checked; render(); });
+  $("showFormsChk").addEventListener("change", (e)=>{ state.settings.showForms = e.target.checked; render(); });
+
+  // ---------- Reset / Export / Import ----------
+  $("resetBtn").onclick = () => {
+    if(!confirm("進捗をリセットしますか？（この端末内の記録が消えます）")) return;
+    state.progress = defaultProgress();
+    saveProgress();
+    render();
+  };
+
+  $("exportBtn").onclick = async () => {
+    const blob = new Blob([JSON.stringify(state.progress, null, 2)], {type:"application/json"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `irregular_verbs_30_progress_${todayKey()}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  $("importBtn").onclick = () => $("importFile").click();
+  $("importFile").addEventListener("change", async (e) => {
+    const file = e.target.files?.[0];
+    if(!file) return;
+    try{
+      const text = await file.text();
+      const obj = JSON.parse(text);
+      if(!obj.items) throw new Error("invalid");
+      state.progress = obj;
+      // ensure structure
+      for(const v of VERBS){
+        if(!state.progress.items[v.no]) state.progress.items[v.no] = {seen:0, correct:0, wrong:0};
+      }
+      if(!state.progress.daily) state.progress.daily = {};
+      if(!state.progress.daily[todayKey()]) state.progress.daily[todayKey()] = {seen:0, correct:0};
+      saveProgress();
+      render();
+      alert("読み込み完了");
+    }catch(err){
+      alert("読み込みに失敗しました（JSON形式を確認してください）");
+    }finally{
+      e.target.value = "";
+    }
+  });
+
+  // ---------- Init ----------
+  render();
+})();
+</script>
+</body>
+</html>
